@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catégorie : Mode & Accessoires - JKam's Moteki</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuration de la police Inter pour une meilleure lisibilité -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            @apply bg-gray-50 text-gray-800; /* Couleurs de fond et de texte par défaut */
+        }
+        /* Style personnalisé pour les icônes du panier et de l'utilisateur */
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+        /* Style pour le lien de navigation actif */
+        .nav-link.active {
+            @apply text-blue-600 font-bold;
+        }
+        /* Styles pour le tooltip du panier */
+        .tooltip-container {
+            position: relative;
+            display: inline-block; /* Pour que le conteneur prenne la taille de son enfant */
+        }
+        .tooltip-content {
+            position: absolute;
+            bottom: 100%; /* Positionne au-dessus du bouton */
+            left: 50%;
+            transform: translateX(-50%);
+            margin-bottom: 8px; /* Espace entre le bouton et le tooltip */
+            background-color: #374151; /* bg-gray-800 */
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.875rem; /* text-sm */
+            white-space: nowrap; /* Empêche le texte de se casser sur plusieurs lignes */
+            opacity: 0; /* Initialement invisible */
+            visibility: hidden; /* Cache complètement */
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            z-index: 20; /* S'assure qu'il est au-dessus d'autres éléments */
+        }
+        .tooltip-container:hover .tooltip-content {
+            opacity: 1; /* Rendre visible au survol */
+            visibility: visible;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- En-tête (Header) - Repris des autres pages -->
+    <header class="bg-white shadow-sm py-4 px-6 md:px-10 sticky top-0 z-50">
+        <div class="container mx-auto flex items-center justify-between">
+            <!-- Logo de la marque -->
+            <a href="index.html" class="flex items-center space-x-2">
+                <img src="https://placehold.co/40x40/f3f4f6/1f2937?text=Logo" alt="JKam's Moteki Logo" class="w-10 h-10 rounded-full">
+                <span class="text-2xl font-bold text-gray-900">JKam's Moteki</span>
+            </a>
+
+            <!-- Navigation principale (visible sur desktop) -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium transition duration-300 ease-in-out">Accueil</a>
+                <a href="shop.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium transition duration-300 ease-in-out">Boutique</a>
+                <a href="category.html" class="nav-link active text-gray-600 hover:text-blue-600 font-medium transition duration-300 ease-in-out">Catégories</a>
+                <a href="contact.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium transition duration-300 ease-in-out">Contact</a>
+                <a href="about.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium transition duration-300 ease-in-out">À propos</a>
+            </nav>
+
+            <!-- Icônes utilisateur et panier (visible sur desktop et mobile) -->
+            <div class="flex items-center space-x-4">
+                <!-- Bouton pour le compte utilisateur -->
+                <button class="text-gray-600 hover:text-blue-600 p-2 rounded-full hover:bg-gray-100 transition duration-300 ease-in-out">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M12 4a4 4 0 100 8 4 4 0 000-8zM18 14h-1.31c-.62-1.3-1.66-2.34-2.96-2.96L14 11.31V12h-4v-.69l-.73.73c-1.3.62-2.34 1.66-2.96 2.96H6c-2.21 0-4 1.79-4 4s1.79 4 4 4h12c2.21 0 4-1.79 4-4s-1.79-4-4-4zm0 6H6c-1.1 0-2-.9-2-2s.9-2 2-2h12c1.1 0 2 .9 2 2s-.9 2-2 2z"/>
+                    </svg>
+                    <span class="sr-only">Compte</span>
+                </button>
+
+                <!-- Conteneur du bouton panier avec tooltip -->
+                <div class="tooltip-container">
+                    <button id="cart-button" class="relative text-gray-600 hover:text-blue-600 p-2 rounded-full hover:bg-gray-100 transition duration-300 ease-in-out">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zm-8.7-7c.78 0 1.45-.53 1.63-1.26L14.7 3H19c.55 0 1 .45 1 1s-.45 1-1 1h-3.21l-.57 2H20c.55 0 1 .45 1 1s-.45 1-1 1h-1.76l-1.93 5.49c-.21.6-.78 1.01-1.44 1.01H9.2c-.85 0-1.57-.6-1.79-1.44L4 5H2c-.55 0-1-.45-1-1s.45-1 1-1h3.25l1.62 4.05c.18.46.61.76 1.1.76H15.9z"/>
+                        </svg>
+                        <span id="cart-count-badge" class="absolute top-0 right-0 items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full hidden">0</span>
+                        <span class="sr-only">Panier</span>
+                    </button>
+                    <div id="empty-cart-tooltip" class="tooltip-content">
+                        Votre panier est vide 😞
+                    </div>
+                </div>
+
+                <!-- Bouton de menu hamburger (visible sur mobile) -->
+                <button class="md:hidden text-gray-600 hover:text-blue-600 p-2 rounded-full hover:bg-gray-100 transition duration-300 ease-in-out">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                    </svg>
+                    <span class="sr-only">Menu mobile</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section Bannière de la Catégorie -->
+    <section class="bg-blue-500 text-white py-12 px-6 md:px-10 text-center">
+        <div class="container mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-2">Mode & Accessoires</h1>
+            <p class="text-lg opacity-90">Découvrez les dernières tendances pour un style unique.</p>
+        </div>
+    </section>
+
+    <!-- Fil d'Ariane (Breadcrumb) -->
+    <nav class="bg-white py-3 px-6 md:px-10 shadow-sm" aria-label="Breadcrumb">
+        <div class="container mx-auto">
+            <ol class="flex items-center space-x-2 text-sm text-gray-600">
+                <li><a href="index.html" class="hover:text-blue-600">Accueil</a></li>
+                <li><span class="mx-2">/</span></li>
+                <li><a href="shop.html" class="hover:text-blue-600">Boutique</a></li>
+                <li><span class="mx-2">/</span></li>
+                <li class="font-semibold text-blue-600" aria-current="page">Mode & Accessoires</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Contenu Principal de la Catégorie -->
+    <main class="container mx-auto py-12 px-6 md:px-10">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 text-gray-900">Produits de la Catégorie</h2>
+
+        <!-- Grille de Produits pour la Catégorie -->
+        <section class="w-full">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Carte Produit (Exemples spécifiques à la catégorie Mode) -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-2 group">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Robe+Élégante" alt="Robe Élégante" class="w-full h-48 object-cover rounded-t-xl group-hover:opacity-90 transition duration-300">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-1">Robe Élégante d'Été</h3>
+                        <p class="text-gray-600 text-sm mb-3">Parfaite pour toute occasion, légère et fluide.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-blue-600">49.99 $</span>
+                            <button onclick="addItemToCartDemo()" class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition duration-300">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-2 group">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Chemise+Homme" alt="Chemise Homme" class="w-full h-48 object-cover rounded-t-xl group-hover:opacity-90 transition duration-300">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-1">Chemise Casual Homme</h3>
+                        <p class="text-gray-600 text-sm mb-3">Coton doux, coupe moderne, pour un look décontracté.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-blue-600">35.00 $</span>
+                            <button onclick="addItemToCartDemo()" class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition duration-300">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-2 group">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Sac+à+Main" alt="Sac à Main" class="w-full h-48 object-cover rounded-t-xl group-hover:opacity-90 transition duration-300">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-1">Sac à Main en Cuir</h3>
+                        <p class="text-gray-600 text-sm mb-3">Accessoire élégant et fonctionnel pour toutes vos sorties.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-blue-600">79.99 $</span>
+                            <button onclick="addItemToCartDemo()" class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition duration-300">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-2 group">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Chaussures+Sport" alt="Chaussures Sport" class="w-full h-48 object-cover rounded-t-xl group-hover:opacity-90 transition duration-300">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-1">Baskets de Sport Confortables</h3>
+                        <p class="text-gray-600 text-sm mb-3">Idéales pour l'exercice et le style urbain.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-blue-600">65.00 $</span>
+                            <button onclick="addItemToCartDemo()" class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition duration-300">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ajoutez d'autres cartes produits ici si nécessaire -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-2 group">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Jeans+Slim" alt="Jeans Slim" class="w-full h-48 object-cover rounded-t-xl group-hover:opacity-90 transition duration-300">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-1">Jean Slim Fit</h3>
+                        <p class="text-gray-600 text-sm mb-3">Coupe ajustée et confortable, indispensable de votre garde-robe.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-blue-600">59.99 $</span>
+                            <button onclick="addItemToCartDemo()" class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition duration-300">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 ease-in-out transform hover:-translate-y-2 group">
+                    <img src="https://placehold.co/400x300/e5e7eb/6b7280?text=Echarpe+Cachemire" alt="Echarpe Cachemire" class="w-full h-48 object-cover rounded-t-xl group-hover:opacity-90 transition duration-300">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-1">Écharpe en Cachemire Doux</h3>
+                        <p class="text-gray-600 text-sm mb-3">Chaleur et élégance pour les saisons froides.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-blue-600">45.00 $</span>
+                            <button onclick="addItemToCartDemo()" class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition duration-300">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination (simple) -->
+            <div class="flex justify-center mt-12 space-x-2">
+                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition duration-300">Précédent</button>
+                <button class="bg-blue-600 text-white px-4 py-2 rounded-lg">1</button>
+                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition duration-300">2</button>
+                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition duration-300">3</button>
+                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition duration-300">Suivant</button>
+            </div>
+        </section>
+        <!-- Bouton de démonstration pour ajouter un article au panier -->
+        <div class="mt-12 text-center">
+            <button onclick="addItemToCartDemo()" class="bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 shadow-md">
+                Ajouter un article au panier (Démo)
+            </button>
+            <button onclick="clearCartDemo()" class="ml-4 bg-gray-400 text-white py-3 px-6 rounded-lg font-semibold hover:bg-gray-500 transition duration-300 shadow-md">
+                Vider le panier (Démo)
+            </button>
+        </div>
+    </main>
+
+    <!-- Pied de page (Footer) - Repris des autres pages -->
+    <footer class="bg-gray-800 text-white py-12 px-6 md:px-10">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <!-- À propos -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">JKam's Moteki</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Votre destination unique pour des produits de qualité supérieure, un service client exceptionnel et une expérience d'achat inégalée.
+                </p>
+            </div>
+            <!-- Liens Rapides -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Liens Rapides</h3>
+                <ul class="space-y-2">
+                    <li><a href="shop.html" class="text-gray-400 hover:text-white transition duration-200 ease-in-out">Boutique</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-200 ease-in-out">Mon Compte</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-200 ease-in-out">Panier</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-200 ease-in-out">FAQ</a></li>
+                </ul>
+            </div>
+            <!-- Contact -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Contactez-nous</h3>
+                <p class="text-gray-400 text-sm">Email: contact@jkamsmoteki.com</p>
+                <p class="text-gray-400 text-sm">Téléphone: +243 897 456 123</p>
+                <div class="flex justify-center md:justify-start space-x-4 mt-4">
+                    <!-- Icônes des réseaux sociaux (SVG pour la légèreté) -->
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-200 ease-in-out">
+                        <svg class="icon w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.776-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33V22C17.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-200 ease-in-out">
+                        <svg class="icon w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M12.44 2.003C9.792 2.003 7.023 2.825 4.88 4.298c-2.458 1.637-4.14 4.502-4.14 8.038v.003c0 7.828 6.402 11.235 11.396 10.999 4.39-.208 8.04-3.085 8.358-7.5l.001-.002c.075-1.127.114-2.261.114-3.415 0-4.665-2.072-8.527-4.52-10.432C15.65 2.502 14.048 2.003 12.44 2.003zm3.743 4.314c1.233 0 2.23.998 2.23 2.23s-.998 2.23-2.23 2.23c-1.23 0-2.228-.998-2.228-2.23s.998-2.23 2.228-2.23zm-5.485 0c1.23 0 2.228.998 2.228 2.23s-.998 2.23-2.228 2.23c-1.23 0-2.23-.998-2.23-2.23s.997-2.23 2.23-2.23zm0 7.39c-1.23 0-2.228.998-2.228 2.23s-.998 2.23-2.228 2.23c-1.23 0-2.23-.998-2.23-2.23s.997-2.23 2.23-2.23z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500 text-sm">
+            &copy; 2025 JKam's Moteki. Tous droits réservés.
+        </div>
+    </footer>
+
+    <script>
+        let cartItemCount = 0; // Variable pour stocker le nombre d'articles dans le panier
+
+        /**
+         * Charge le compte du panier depuis le stockage local.
+         */
+        function loadCartCount() {
+            const storedCount = localStorage.getItem('cartItemCount');
+            if (storedCount) {
+                cartItemCount = parseInt(storedCount, 10);
+            }
+        }
+
+        /**
+         * Sauvegarde le compte du panier dans le stockage local.
+         */
+        function saveCartCount() {
+            localStorage.setItem('cartItemCount', cartItemCount.toString());
+        }
+
+        /**
+         * Met à jour l'affichage du nombre d'articles dans le panier.
+         * Cache le badge si le nombre est 0, l'affiche sinon.
+         */
+        function updateCartDisplay() {
+            const cartBadge = document.getElementById('cart-count-badge');
+            if (cartBadge) {
+                if (cartItemCount > 0) {
+                    cartBadge.textContent = cartItemCount; // Met à jour le texte du badge
+                    cartBadge.classList.remove('hidden'); // Rend le badge visible
+                    cartBadge.classList.add('inline-flex'); // S'assure de l'affichage correct (Tailwind)
+                } else {
+                    cartBadge.classList.add('hidden'); // Cache le badge
+                    cartBadge.classList.remove('inline-flex');
+                }
+            }
+        }
+
+        /**
+         * Affiche le tooltip "Votre panier est vide" si le panier est vide.
+         */
+        function showEmptyCartTooltip() {
+            const tooltip = document.getElementById('empty-cart-tooltip');
+            if (tooltip && cartItemCount === 0) {
+                tooltip.style.opacity = '1';
+                tooltip.style.visibility = 'visible';
+            }
+        }
+
+        /**
+         * Cache le tooltip.
+         */
+        function hideEmptyCartTooltip() {
+            const tooltip = document.getElementById('empty-cart-tooltip');
+            if (tooltip) {
+                tooltip.style.opacity = '0';
+                tooltip.style.visibility = 'hidden';
+            }
+        }
+
+        // --- Fonction de démonstration pour ajouter un article au panier ---
+        function addItemToCartDemo() {
+            cartItemCount++; // Incrémente le nombre d'articles
+            saveCartCount(); // Sauvegarde dans le stockage local
+            updateCartDisplay(); // Met à jour l'affichage du panier
+            hideEmptyCartTooltip(); // Cache le tooltip si des articles sont ajoutés
+            console.log(`Article ajouté. Nombre d'articles dans le panier : ${cartItemCount}`);
+        }
+
+        // --- Fonction de démonstration pour vider le panier ---
+        function clearCartDemo() {
+            cartItemCount = 0;
+            saveCartCount();
+            updateCartDisplay();
+            console.log("Panier vidé.");
+        }
+
+        // Initialise l'affichage du panier et les écouteurs d'événements au chargement de la page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCartCount(); // Charge le compte du panier au démarrage
+            updateCartDisplay(); // Initialise l'affichage du badge
+
+            const cartButton = document.getElementById('cart-button');
+            if (cartButton) {
+                cartButton.addEventListener('mouseenter', showEmptyCartTooltip);
+                cartButton.addEventListener('mouseleave', hideEmptyCartTooltip);
+            }
+        });
+    </script>
+</body>
+</html>

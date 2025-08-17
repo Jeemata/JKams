@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - JKam's Moteki</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuration de la police Inter pour une meilleure lisibilité -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            @apply bg-gray-50 text-gray-800; /* Couleurs de fond et de texte par défaut */
+        }
+        /* Style personnalisé pour les icônes du panier et de l'utilisateur */
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+        /* Style pour le lien de navigation actif */
+        .nav-link.active {
+            @apply text-blue-600 font-bold;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- En-tête (Header) - Repris des autres pages -->
+    <header class="bg-white shadow-sm py-4 px-6 md:px-10 sticky top-0 z-50">
+        <div class="container mx-auto flex items-center justify-between">
+            <!-- Logo de la marque mis à jour (image retirée) -->
+            <a href="index.html" class="flex items-center space-x-2">
+                <!-- L'image de logo a été retirée et remplacée par un placeholder visuel simple -->
+                <img src="https://placehold.co/40x40/f3f4f6/1f2937?text=Logo" alt="Logo du site JKam's Moteki" class="w-10 h-10 rounded-full">
+                <span class="text-2xl font-bold text-gray-900">JKam's Moteki</span>
+            </a>
+
+            <!-- Navigation principale (visible sur desktop) -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium transition duration-300 ease-in-out">Accueil</a>
+                <a href="shop.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium transition duration-300 ease-in-out">Boutique</a>
+                <a href="category.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium transition duration-300 ease-in-out">Catégories</a>
+                <a href="contact.html" class="nav-link active text-gray-600 hover:text-blue-600 font-medium transition duration-300 ease-in-out">Contact</a>
+                <a href="about.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium transition duration-300 ease-in-out">À propos</a>
+            </nav>
+
+            <!-- Icônes utilisateur et panier (visible sur desktop et mobile) -->
+            <div class="flex items-center space-x-4">
+                <!-- Bouton pour le compte utilisateur -->
+                <button class="text-gray-600 hover:text-blue-600 p-2 rounded-full hover:bg-gray-100 transition duration-300 ease-in-out">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M12 4a4 4 0 100 8 4 4 0 000-8zM18 14h-1.31c-.62-1.3-1.66-2.34-2.96-2.96L14 11.31V12h-4v-.69l-.73.73c-1.3.62-2.34 1.66-2.96 2.96H6c-2.21 0-4 1.79-4 4s1.79 4 4 4h12c2.21 0 4-1.79 4-4s-1.79-4-4-4zm0 6H6c-1.1 0-2-.9-2-2s.9-2 2-2h12c1.1 0 2 .9 2 2s-.9 2-2 2z"/>
+                    </svg>
+                    <span class="sr-only">Compte</span>
+                </button>
+                <!-- Bouton pour le panier d'achat -->
+                <button class="relative text-gray-600 hover:text-blue-600 p-2 rounded-full hover:bg-gray-100 transition duration-300 ease-in-out">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zm-8.7-7c.78 0 1.45-.53 1.63-1.26L14.7 3H19c.55 0 1 .45 1 1s-.45 1-1 1h-3.21l-.57 2H20c.55 0 1 .45 1 1s-.45 1-1 1h-1.76l-1.93 5.49c-.21.6-.78 1.01-1.44 1.01H9.2c-.85 0-1.57-.6-1.79-1.44L4 5H2c-.55 0-1-.45-1-1s.45-1 1-1h3.25l1.62 4.05c.18.46.61.76 1.1.76H15.9z"/>
+                    </svg>
+                    <!-- Le badge du panier: il est initialement caché (hidden) et mis à jour par JavaScript -->
+                    <span id="cart-count-badge" class="absolute top-0 right-0 items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full hidden">0</span>
+                    <span class="sr-only">Panier</span>
+                </button>
+                <!-- Bouton de menu hamburger (visible sur mobile) -->
+                <button class="md:hidden text-gray-600 hover:text-blue-600 p-2 rounded-full hover:bg-gray-100 transition duration-300 ease-in-out">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                    </svg>
+                    <span class="sr-only">Menu mobile</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section Bannière de Contact -->
+    <section class="bg-blue-500 text-white py-12 px-6 md:px-10 text-center">
+        <div class="container mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-2">Contactez-nous</h1>
+            <p class="text-lg opacity-90">Nous sommes là pour répondre à toutes vos questions.</p>
+        </div>
+    </section>
+
+    <!-- Contenu Principal de la Page Contact -->
+    <main class="container mx-auto py-12 px-6 md:px-10">
+        <div class="flex flex-col lg:flex-row gap-12">
+            <!-- Informations de Contact -->
+            <section class="lg:w-1/2 bg-white p-8 rounded-lg shadow-md">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Informations de Contact</h2>
+                <p class="text-gray-700 mb-6">
+                    N'hésitez pas à nous contacter par e-mail, téléphone ou en visitant nos bureaux. Nous nous efforçons de répondre à toutes les demandes dans les plus brefs délais.
+                </p>
+
+                <div class="space-y-4 text-gray-700">
+                    <p class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        Email: <a href="mailto:contact@jkamsmoteki.com" class="text-blue-600 hover:underline ml-1">contact@jkamsmoteki.com</a>
+                    </p>
+                    <p class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                        Téléphone: <a href="tel:+243897456123" class="text-blue-600 hover:underline ml-1">+243 897 456 123</a>
+                    </p>
+                    <p class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        Adresse: 123 Avenue du Commerce, Kinshasa, RDC
+                    </p>
+                </div>
+
+                <!-- Vous pouvez ajouter une carte Google Maps ici si vous le souhaitez -->
+                <div class="mt-8 rounded-lg overflow-hidden shadow-inner">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3986.730248464676!2d15.26629231475354!3d-4.325992097063461!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1a6a3b2b0f0b0b0b%3A0x1a6a3b2b0f0b0b0b!2sKinshasa%2C%20RDC!5e0!3m2!1sfr!2scd!4v1625400000000!5m2!1sfr!2scd"
+                        width="100%"
+                        height="300"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <!-- Bouton de démonstration pour ajouter un article au panier -->
+                <div class="mt-8 text-center">
+                    <button onclick="addItemToCartDemo()" class="bg-blue-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-blue-700 transition duration-300">
+                        Ajouter un article au panier (Démo)
+                    </button>
+                </div>
+            </section>
+
+            <!-- Formulaire de Contact -->
+            <section class="lg:w-1/2 bg-white p-8 rounded-lg shadow-md">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Envoyez-nous un message</h2>
+                <form action="#" method="POST" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Votre Nom</label>
+                        <input type="text" id="name" name="name" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" placeholder="Votre nom complet">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Votre Email</label>
+                        <input type="email" id="email" name="email" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" placeholder="votre.email@exemple.com">
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Sujet</label>
+                        <input type="text" id="subject" name="subject" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" placeholder="Sujet de votre message">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Votre Message</label>
+                        <textarea id="message" name="message" rows="5" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" placeholder="Écrivez votre message ici..."></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 shadow-md">
+                            Envoyer le message
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Pied de page (Footer) - Repris des autres pages -->
+    <footer class="bg-gray-800 text-white py-12 px-6 md:px-10">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <!-- À propos -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">JKam's Moteki</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Votre destination unique pour des produits de qualité supérieure, un service client exceptionnel et une expérience d'achat inégalée.
+                </p>
+            </div>
+            <!-- Liens Rapides -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Liens Rapides</h3>
+                <ul class="space-y-2">
+                    <li><a href="shop.html" class="text-gray-400 hover:text-white transition duration-200 ease-in-out">Boutique</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-200 ease-in-out">Mon Compte</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-200 ease-in-out">Panier</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-200 ease-in-out">FAQ</a></li>
+                </ul>
+            </div>
+            <!-- Contact -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Contactez-nous</h3>
+                <p class="text-gray-400 text-sm">Email: contact@jkamsmoteki.com</p>
+                <p class="text-gray-400 text-sm">Téléphone: +243 897 456 123</p>
+                <div class="flex justify-center md:justify-start space-x-4 mt-4">
+                    <!-- Icônes des réseaux sociaux (SVG pour la légèreté) -->
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-200 ease-in-out">
+                        <svg class="icon w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.776-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33V22C17.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-200 ease-in-out">
+                        <svg class="icon w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M12.44 2.003C9.792 2.003 7.023 2.825 4.88 4.298c-2.458 1.637-4.14 4.502-4.14 8.038v.003c0 7.828 6.402 11.235 11.396 10.999 4.39-.208 8.04-3.085 8.358-7.5l.001-.002c.075-1.127.114-2.261.114-3.415 0-4.665-2.072-8.527-4.52-10.432C15.65 2.502 14.048 2.003 12.44 2.003zm3.743 4.314c1.233 0 2.23.998 2.23 2.23s-.998 2.23-2.23 2.23c-1.23 0-2.228-.998-2.228-2.23s.998-2.23 2.228-2.23zm-5.485 0c1.23 0 2.228.998 2.228 2.23s-.998 2.23-2.228 2.23c-1.23 0-2.23-.998-2.23-2.23s.997-2.23 2.23-2.23zm0 7.39c-1.23 0-2.228.998-2.228 2.23s-.998 2.23-2.228 2.23c-1.23 0-2.23-.998-2.23-2.23s.997-2.23 2.23-2.23z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500 text-sm">
+            &copy; 2025 JKam's Moteki. Tous droits réservés.
+        </div>
+    </footer>
+
+    <script>
+        let cartItemCount = 0; // Variable pour stocker le nombre d'articles dans le panier
+
+        /**
+         * Met à jour l'affichage du nombre d'articles dans le panier.
+         * Cache le badge si le nombre est 0, l'affiche sinon.
+         */
+        function updateCartDisplay() {
+            const cartBadge = document.getElementById('cart-count-badge');
+            if (cartBadge) {
+                if (cartItemCount > 0) {
+                    cartBadge.textContent = cartItemCount; // Met à jour le texte du badge
+                    cartBadge.classList.remove('hidden'); // Rend le badge visible
+                    cartBadge.classList.add('inline-flex'); // S'assure de l'affichage correct (Tailwind)
+                } else {
+                    cartBadge.classList.add('hidden'); // Cache le badge
+                    cartBadge.classList.remove('inline-flex');
+                }
+            }
+        }
+
+        // --- Fonction de démonstration pour ajouter un article au panier ---
+        // Dans un site e-commerce réel, cette fonction serait appelée lorsque
+        // un utilisateur clique sur un bouton "Ajouter au panier" sur une page produit.
+        function addItemToCartDemo() {
+            cartItemCount++; // Incrémente le nombre d'articles
+            updateCartDisplay(); // Met à jour l'affichage
+            console.log(`Article ajouté. Nombre d'articles dans le panier : ${cartItemCount}`);
+        }
+
+        // Initialise l'affichage du panier au chargement de la page
+        // (le badge sera caché si cartItemCount est 0 au départ)
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartDisplay();
+        });
+    </script>
+</body>
+</html>
